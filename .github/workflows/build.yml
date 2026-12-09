@@ -19,25 +19,25 @@ jobs:
             cp -rf betterswarm-template-26.3/.[!.]* . 2>/dev/null || true
           fi
 
-      - name: Write clean Loom 1.19 build.gradle
+      - name: Write complete 26.3 build.gradle
         run: |
           cat << 'EOF' > build.gradle
           plugins {
-              id 'net.fabricmc.fabric-loom' version "${loom_version}"
+              id 'net.fabricmc.fabric-loom' version '1.19.7'
               id 'maven-publish'
           }
 
-          version = project.findProperty("mod_version") ?: (project.version != "unspecified" ? project.version : "1.0.0")
-          group = project.findProperty("maven_group") ?: (project.group != "" ? project.group : "com.skindeep")
+          version = "1.0.0"
+          group = "com.skindeep"
 
           base {
-              archivesName = project.findProperty("archives_base_name") ?: "skindeep_plus"
+              archivesName = "skindeep_plus"
           }
 
           dependencies {
-              minecraft "com.mojang:minecraft:${project.minecraft_version}"
-              implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-              implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+              minecraft "com.mojang:minecraft:26.3"
+              implementation "net.fabricmc:fabric-loader:0.20.1"
+              implementation "net.fabricmc.fabric-api:fabric-api:0.163.0+26.3"
           }
 
           processResources {
