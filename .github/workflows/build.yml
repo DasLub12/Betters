@@ -27,7 +27,7 @@ jobs:
               id 'maven-publish'
           }
 
-          version = project.mod_version
+          version = project.findProperty("mod_version") ?: project.version
           group = project.maven_group
 
           base {
